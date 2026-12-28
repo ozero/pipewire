@@ -94,7 +94,8 @@ static void sco_io_on_ready(struct spa_source *source)
 		int res;
 
 	read_again:
-		res = recv(io->fd, io->read_buffer, SPA_MIN(io->read_mtu, MAX_MTU), MSG_DONTWAIT);
+		/* read_mtu is the limit for sending, received packets can be larger */
+		res = recv(io->fd, io->read_buffer, sizeof(io->read_buffer), MSG_DONTWAIT);
 		if (res <= 0) {
 			if (errno == EINTR) {
 				/* retry if interrupted */
